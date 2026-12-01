@@ -4,3 +4,8 @@
 # HEALTH
 ############
 GET {{server}}/health
+
+#######
+# EMPLOYEES
+##########
+GET {{server}}/employees
