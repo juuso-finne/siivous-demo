@@ -2,6 +2,7 @@ const express = require('express')
 const app = express()
 
 const employeesRouter = require('./routes/employees.route.js')
+const jobsRouter = require('./routes/jobs.route.js')
 
 
 app.get('/api/health', (req, res) => {
@@ -9,5 +10,6 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/employees/', employeesRouter)
+app.use('/api/jobs/', jobsRouter)
 
 module.exports = app
