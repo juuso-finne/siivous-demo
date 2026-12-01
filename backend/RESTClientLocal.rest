@@ -14,3 +14,14 @@ GET {{server}}/employees
 # JOBS
 ##########
 GET {{server}}/jobs
+
+#######
+# ASSIGN JOB
+##########
+PATCH {{server}}/jobs/assign
+Content-Type: application/json
+
+{
+  "job_id": 5,
+  "employee_id": null
+}

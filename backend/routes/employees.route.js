@@ -1,6 +1,6 @@
 const express = require('express')
 const employeesController = require('../controllers/employees.controller')
-const employeesRouter = express.Router();
+const employeesRouter = express.Router()
 
 employeesRouter.get('/', employeesController.getAll)
 
