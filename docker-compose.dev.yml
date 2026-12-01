@@ -12,16 +12,30 @@ services:
       - .dev.env
     volumes:
       - pgdata:/var/lib/postgresql
-    #networks:
-    #  - app-network
+    networks:
+      - app-network
 
   adminer:
     image: adminer:latest
     restart: always
     ports:
       - 8080:8080
-    #networks:
-    #  - app-network
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend
+    image: backend
+    restart: always
+    pull_policy: build
+    env_file:
+      - .dev.env
+    ports:
+      - 5000:5000
+    depends_on:
+      - db
+    networks:
+      - app-network
 
 volumes:
   pgdata:
