@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
-import getAllJobs from "./model/API/jobs/getAllJobs"
+import getAllJobs from "../../model/API/jobs/getAllJobs"
 
-function App() {
+function Home() {
 
   const {data: jobs, isLoading} = useQuery({queryKey: ['getAllJobs'], queryFn: getAllJobs})
 
@@ -14,4 +14,4 @@ function App() {
   )
 }
 
-export default App
+export default Home
