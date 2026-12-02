@@ -18,6 +18,12 @@ GET {{server}}/jobs
 Authorization: BEARER {{authToken}}
 
 #######
+# JOBS BY EMPLOYEE
+##########
+GET {{server}}/jobs/employee/1
+Authorization: BEARER {{authToken}}
+
+#######
 # ASSIGN JOB
 ##########
 PATCH {{server}}/jobs/assign
@@ -25,8 +31,8 @@ Content-Type: application/json
 Authorization: BEARER {{authToken}}
 
 {
-  "job_id": 5,
-  "employee_id": null
+  "job_id": 10,
+  "employee_id": 3
 }
 
 #######
