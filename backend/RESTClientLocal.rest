@@ -9,17 +9,20 @@ GET {{server}}/health
 # EMPLOYEES
 ##########
 GET {{server}}/employees
+Authorization: BEARER {{authToken}}
 
 #######
 # JOBS
 ##########
 GET {{server}}/jobs
+Authorization: BEARER {{authToken}}
 
 #######
 # ASSIGN JOB
 ##########
 PATCH {{server}}/jobs/assign
 Content-Type: application/json
+Authorization: BEARER {{authToken}}
 
 {
   "job_id": 5,
@@ -38,3 +41,9 @@ Content-Type: application/json
     "username": "{{$dotenv USERNAME}}",
     "password": "{{$dotenv PASSWORD}}"
 }
+
+####
+
+@authToken = {{login.response.body.token}}
+
+####
