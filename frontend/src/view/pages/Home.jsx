@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import getAllJobs from "../../model/API/jobs/getAllJobs"
+import { Typography } from '@mui/material'
 
 function Home() {
 
@@ -8,7 +9,7 @@ function Home() {
   return (
     !isLoading &&
     <ul>
-      {jobs.map((job, i) => <li key = {i}>Job {job.job_id}: {job.job_status}</li>)}
+      {jobs.map((job, i) => <li key = {i}><Typography>Job {job.job_id}: {job.job_status}</Typography></li>)}
     </ul>
 
   )
