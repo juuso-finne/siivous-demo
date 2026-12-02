@@ -36,6 +36,18 @@ Authorization: BEARER {{authToken}}
 }
 
 #######
+# SET JOB STATUS
+##########
+PATCH {{server}}/jobs/status
+Content-Type: application/json
+Authorization: BEARER {{authToken}}
+
+{
+  "job_id": 10,
+  "job_status": "pending"
+}
+
+#######
 # LOGIN
 ######
 
