@@ -35,3 +35,8 @@ INSERT INTO jobs (job_start, job_end, x_coord, y_coord) VALUES
     ('2026-12-01 17:00:00+02', '2026-12-01 18:00:00+02', 90, 90),
     ('2026-12-01 17:00:00+02', '2026-12-01 18:00:00+02', 75, 30)
 ;
+
+CREATE TABLE IF NOT EXISTS auth (
+    username VARCHAR UNIQUE,
+    hash VARCHAR
+);
