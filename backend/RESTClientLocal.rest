@@ -44,7 +44,7 @@ Authorization: BEARER {{authToken}}
 
 {
   "job_id": 10,
-  "job_status": "pending"
+  "job_status": "complete"
 }
 
 #######
