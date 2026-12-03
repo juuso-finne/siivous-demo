@@ -1,0 +1,57 @@
+services:
+  db:
+    build:
+        context: .
+        dockerfile: db/Dockerfile
+    image: db
+    pull_policy: build
+    restart: always
+    ports:
+      - 5432:5432
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_DB=${PGDATABASE}
+      - POSTGRES_PASSWORD=${PGPASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend
+    image: backend
+    restart: always
+    pull_policy: build
+    env_file:
+      - .env
+    ports:
+      - '${VITE_BACKEND_PORT}:${VITE_BACKEND_PORT}'
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: frontend
+    restart: always
+    pull_policy: build
+    env_file:
+      - .env
+    ports:
+      - 80:80
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+
+volumes:
+  pgdata:
+
+networks:
+  app-network:
+    driver: bridge
