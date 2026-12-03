@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs')
 
 const authController = {
     login: async (req, res) =>{
+        console.log(req.origin)
         if (process.env.LOCAL_VERSION === 'true'){
             const returnObject = generateReturnObject("guest")
             return res.status(200).json(returnObject)
