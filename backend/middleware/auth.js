@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken')
 
 const auth = (req, res, next) => {
 
-    if (req.method === 'OPTIONS' || process.env.LOCAL_VERSION === 'true'){
+    if (req.method === 'OPTIONS'){
         return next()
     }
 

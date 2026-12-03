@@ -4,6 +4,10 @@ const bcrypt = require('bcryptjs')
 
 const authController = {
     login: async (req, res) =>{
+        if (process.env.LOCAL_VERSION === 'true'){
+            const returnObject = generateReturnObject("guest")
+            return res.status(200).json(returnObject)
+        }
         try {
             const {username, password} = req.body
             const result = await pool.query('SELECT hash FROM auth WHERE username = $1', [username])
