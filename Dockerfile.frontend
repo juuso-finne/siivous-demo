@@ -29,5 +29,10 @@ COPY frontend/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 # Expose port 8080 for the Nginx server
 EXPOSE 8080
 
+COPY frontend/docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
+ENTRYPOINT ["/docker-entrypoint.sh"]
+
 # Start Nginx when the container runs
 CMD ["nginx", "-g", "daemon off;"]
