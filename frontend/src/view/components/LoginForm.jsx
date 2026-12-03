@@ -12,7 +12,7 @@ const LoginForm = ({submitHandler, disabled}) => {
                 <Grid item xs={12}>
                     <TextField
                         required
-                        label="Username"
+                        label="Käyttäjätunnus"
                         type="text"
                         fullWidth
                         inputRef={username}
@@ -22,7 +22,7 @@ const LoginForm = ({submitHandler, disabled}) => {
                 <Grid item xs={12}>
                     <TextField
                         required
-                        label="Password"
+                        label="Salasana"
                         type="password"
                         fullWidth
                         inputRef={password}
@@ -37,7 +37,7 @@ const LoginForm = ({submitHandler, disabled}) => {
                     disabled={disabled}
                     onClick={(e) => submitHandler(e, {username: username.current.value, password: password.current.value})}
                     >
-                        Log in
+                        Kirjaudu sisään
                     </Button>
                 </Grid>
             </Grid>

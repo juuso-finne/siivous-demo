@@ -12,10 +12,15 @@ import {
 } from "@mui/material"
 
 const formatDateTime = (value) =>
-  new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
+  new Intl.DateTimeFormat("fi-FI", {
     timeStyle: "short",
   }).format(new Date(value))
+
+const statusLabels = {
+  pending: "odottaa",
+  complete: "valmis",
+  cancelled: "peruttu",
+}
 
 const JobCard = ({
   job,
@@ -53,10 +58,10 @@ const JobCard = ({
         <Box sx={{ flex: 1, minWidth: 220 }}>
           <Stack direction="row" alignItems="center" spacing={1} mb={0.5}>
             <Typography variant="h6" component="h2">
-              Job #{job.job_id}
+              Työ #{job.job_id}
             </Typography>
             <Chip
-              label={job.job_status}
+              label={statusLabels[job.job_status] ?? job.job_status}
               size="small"
               color={job.job_status === "complete" ? "success" : "default"}
             />
@@ -65,13 +70,16 @@ const JobCard = ({
             {formatDateTime(job.job_start)} — {formatDateTime(job.job_end)}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Location: {job.x_coord}, {job.y_coord}
-          </Typography>
-          {assignedEmployee && (
-            <Typography variant="body2" sx={{ mt: 0.5 }}>
-              Currently assigned: {assignedEmployee.employee_name}
+            Sijainti: {job.x_coord}, {job.y_coord}
             </Typography>
-          )}
+            {assignedEmployee ? (
+                <Typography variant="body2" sx={{ mt: 0.5 }}>
+                Työntekijä: {assignedEmployee.employee_name}
+                </Typography>
+            ):
+            (<Typography variant="body2" sx={{ mt: 0.5 }} color="warning">
+                Ei työntekijää
+            </Typography>)}
         </Box>
 
         <Stack
@@ -81,11 +89,11 @@ const JobCard = ({
         >
           <FormControl size="small" sx={{ minWidth: { xs: "100%", sm: 220 } }}>
             <InputLabel id={`employee-${job.job_id}-label`}>
-              Employee
+              Työntekijä
             </InputLabel>
             <Select
               labelId={`employee-${job.job_id}-label`}
-              label="Employee"
+              label="Työntekijä"
               value={selectedEmployee}
               onChange={(event) => onEmployeeChange(event.target.value)}
             >
@@ -105,7 +113,7 @@ const JobCard = ({
             onClick={onAssign}
             sx={{ minWidth: 100 }}
           >
-            {isSaving ? <CircularProgress size={22} color="inherit" /> : "Assign"}
+            {isSaving ? <CircularProgress size={22} color="inherit" /> : "Sijoita"}
           </Button>
         </Stack>
       </Stack>

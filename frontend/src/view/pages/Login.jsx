@@ -16,7 +16,7 @@ export default function Login() {
 
     return (
         <Stack alignItems="center" container spacing={2}>
-            <Typography variant='h2' component="h1" data-test='auth-page-header'>Log in</Typography>
+            <Typography variant='h2' component="h1" data-test='auth-page-header'>Kirjaudu sisään</Typography>
             <LoginForm submitHandler={submitHandler} disabled={loginMutation.isLoading}/>
             <ErrorText errorText= {errorText} data-test='auth-error-text' />
             <CircularProgress style={{ visibility: loginMutation.isLoading ? 'block' : 'hidden' }} />

@@ -9,7 +9,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material"
-import { Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 
 import { authContext } from "../../control/wrappers/AuthContextWrapper"
 import { useAssignEmployeeMutation } from "../../control/mutations/jobsMutations"
@@ -18,7 +18,10 @@ import getAllEmployees from "../../model/API/employees/getAllEmployees"
 import JobCard from "../components/JobCard"
 
 function Home() {
-  const { token } = useContext(authContext).contextValue.userData
+  const { contextValue } = useContext(authContext)
+  const { token } = contextValue.userData
+  const { internalLogout } = contextValue
+  const navigate = useNavigate()
   const [selectedEmployees, setSelectedEmployees] = useState({})
 
   const {
@@ -49,6 +52,11 @@ function Home() {
     }
   }
 
+  const handleLogout = () => {
+    internalLogout()
+    navigate("/login")
+  }
+
   const isLoading = jobsLoading || employeesLoading
 
   return (
@@ -63,20 +71,23 @@ function Home() {
         >
           <Box>
             <Typography variant="h4" component="h1" fontWeight={700}>
-              Cleaning jobs
+              Siivoustyöt
             </Typography>
             <Typography color="text.secondary">
-              Assign employees to upcoming work
+              Sijoittele työntekijät kohteisiin
             </Typography>
           </Box>
-          <Button component={Link} to="/login" variant="outlined">
-            Log in
+          <Button
+            variant="outlined"
+            onClick={handleLogout}
+          >
+            Kirjaudu ulos
           </Button>
         </Stack>
 
         {(jobsError || employeesError) && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            Could not load jobs or employees.
+            Työt tai työntekijät eivät latautuneet.
           </Alert>
         )}
 
@@ -88,7 +99,7 @@ function Home() {
 
         {assignmentMutation.isSuccess && (
           <Alert severity="success" sx={{ mb: 2 }}>
-            Employee assigned successfully.
+            Työntekijä sijoitettiin onnistuneesti.
           </Alert>
         )}
 
@@ -118,7 +129,7 @@ function Home() {
             ))}
 
             {jobs.length === 0 && (
-              <Alert severity="info">No cleaning jobs found.</Alert>
+              <Alert severity="info">Siivoustöitä ei löytynyt.</Alert>
             )}
           </Stack>
         )}
