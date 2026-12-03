@@ -38,4 +38,6 @@ docker-compose up -d
 ```
 (Make sure you have Docker installed)
 
-3. Open [http://localhost](http://localhost) in your web browser.
+3. Open [http://localhost](http://localhost) in your web browser.  
+
+**Note: Offline version does not require username or password. You can enter anything in the login screen and gain access.**
