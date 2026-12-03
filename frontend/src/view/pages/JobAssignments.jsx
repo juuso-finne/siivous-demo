@@ -16,6 +16,7 @@ import { useAssignEmployeeMutation } from "../../control/mutations/jobsMutations
 import getAllJobs from "../../model/API/jobs/getAllJobs"
 import getAllEmployees from "../../model/API/employees/getAllEmployees"
 import JobCard from "../components/JobCard"
+import { getJobConflicts } from "../../control/jobConflictController"
 
 function JobAssignments() {
   const { token } = useContext(authContext).contextValue.userData
@@ -112,23 +113,35 @@ function JobAssignments() {
 
         {!isLoading && jobs !== undefined && employees !== undefined && (
           <Stack spacing={2}>
-            {jobs.map((job) => (
-              <JobCard
-                key={job.job_id}
-                job={job}
-                employees={employees}
-                selectedEmployees={selectedEmployees}
-                assignmentMutation={assignmentMutation}
-                onEmployeeChange={(employeeId) =>
-                  setSelectedEmployees((current) => ({
-                    ...current,
-                    [job.job_id]: employeeId,
-                  }))
-                }
-                onAssign={() => handleAssignment(job.job_id)}
-                onUnassign={() => handleUnassignment(job.job_id)}
-              />
-            ))}
+            {jobs.map((job) => {
+              const selectedEmployeeId =
+                selectedEmployees[job.job_id] ?? job.assigned_employee
+
+              return (
+                <JobCard
+                  key={job.job_id}
+                  job={job}
+                  jobs={jobs}
+                  employees={employees}
+                  selectedEmployees={selectedEmployees}
+                  conflicts={getJobConflicts({
+                    job,
+                    employeeId: selectedEmployeeId,
+                    jobs,
+                    selectedEmployees,
+                  })}
+                  assignmentMutation={assignmentMutation}
+                  onEmployeeChange={(employeeId) =>
+                    setSelectedEmployees((current) => ({
+                      ...current,
+                      [job.job_id]: employeeId,
+                    }))
+                  }
+                  onAssign={() => handleAssignment(job.job_id)}
+                  onUnassign={() => handleUnassignment(job.job_id)}
+                />
+              )
+            })}
 
             {jobs.length === 0 && (
               <Alert severity="info">Siivoustöitä ei löytynyt.</Alert>

@@ -1,4 +1,5 @@
 import {
+  Alert,
   Box,
   Button,
   Chip,
@@ -26,6 +27,7 @@ const JobCard = ({
   job,
   employees,
   selectedEmployees,
+  conflicts = [],
   assignmentMutation,
   onEmployeeChange,
   onAssign,
@@ -81,6 +83,31 @@ const JobCard = ({
             (<Typography variant="body2" sx={{ mt: 0.5 }} color="warning">
                 Ei työntekijää
             </Typography>)}
+
+
+
+            {conflicts.filter(({isOverlapping}) => !isOverlapping).length > 0 && (
+              <Alert severity="warning" sx={{ mt: 1 }}>
+                Työntekijällä ei ole riittävästi siirtymäaikaa.
+                {conflicts.map(({ otherJob, travelDistance }) => (
+                  <Typography key={otherJob.job_id} variant="body2" component="div">
+                    Työ #{otherJob.job_id} — siirtymä {Math.ceil(travelDistance)} min.
+                  </Typography>
+                ))}
+              </Alert>
+            )}
+
+            {conflicts.filter(({isOverlapping}) => isOverlapping).length > 0 && (
+              <Alert severity="warning" sx={{ mt: 1 }}>
+                Työntekijällä on päällekkäisiä vuoroja:
+                {conflicts.map(({ otherJob}) => (
+                  <Typography key={otherJob.job_id} variant="body2" component="div">
+                    Työ #{otherJob.job_id}
+                  </Typography>
+                ))}
+              </Alert>
+            )}
+
         </Box>
 
         <Stack
