@@ -29,6 +29,7 @@ const JobCard = ({
   assignmentMutation,
   onEmployeeChange,
   onAssign,
+  onUnassign,
 }) => {
   const assignedEmployee = employees.find(
     (employee) => employee.employee_id === job.assigned_employee,
@@ -115,6 +116,17 @@ const JobCard = ({
           >
             {isSaving ? <CircularProgress size={22} color="inherit" /> : "Sijoita"}
           </Button>
+          {assignedEmployee && (
+            <Button
+              variant="outlined"
+              color="error"
+              disabled={isSaving}
+              onClick={onUnassign}
+              sx={{ minWidth: 170 }}
+            >
+              {isSaving ? <CircularProgress size={22} /> : "Poista työntekijä"}
+            </Button>
+          )}
         </Stack>
       </Stack>
     </Box>

@@ -52,6 +52,15 @@ function Home() {
     }
   }
 
+  const handleUnassignment = (jobId) => {
+    setSelectedEmployees((current) => {
+      const next = { ...current }
+      delete next[jobId]
+      return next
+    })
+    assignmentMutation.mutate({ jobId, employeeId: null })
+  }
+
   const handleLogout = () => {
     internalLogout()
     navigate("/login")
@@ -99,7 +108,9 @@ function Home() {
 
         {assignmentMutation.isSuccess && (
           <Alert severity="success" sx={{ mb: 2 }}>
-            Työntekijä sijoitettiin onnistuneesti.
+            {assignmentMutation.variables?.employeeId === null
+              ? "Työntekijä poistettiin."
+              : "Työntekijä sijoitettiin onnistuneesti."}
           </Alert>
         )}
 
@@ -125,6 +136,7 @@ function Home() {
                   }))
                 }
                 onAssign={() => handleAssignment(job.job_id)}
+                onUnassign={() => handleUnassignment(job.job_id)}
               />
             ))}
 

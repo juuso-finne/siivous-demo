@@ -31,6 +31,19 @@ const jobsController = {
                 return res.status(400).json({ message: 'Valid job_id is required' })
             }
 
+            if (employee_id === null) {
+                const response = await pool.query(
+                    'UPDATE jobs SET assigned_employee = NULL WHERE job_id = $1 RETURNING *',
+                    [Number(job_id)]
+                )
+
+                if (response.rowCount === 0) {
+                    return res.status(404).json({ message: 'Job not found' })
+                }
+
+                return res.status(200).json(response.rows[0])
+            }
+
             if (!Number.isInteger(Number(employee_id)) || Number(employee_id) <= 0) {
                 return res.status(400).json({ message: 'Valid employee_id is required' })
             }
