@@ -26,9 +26,39 @@ const jobsController = {
     assign: async (req, res) => {
         try {
             const {job_id, employee_id} = req.body
-            const response = await pool.query('UPDATE jobs SET assigned_employee = $1 WHERE job_id = $2', [employee_id, job_id])
 
-            return res.status(200).send('OK')
+            if (!Number.isInteger(Number(job_id)) || Number(job_id) <= 0) {
+                return res.status(400).json({ message: 'Valid job_id is required' })
+            }
+
+            if (!Number.isInteger(Number(employee_id)) || Number(employee_id) <= 0) {
+                return res.status(400).json({ message: 'Valid employee_id is required' })
+            }
+
+            const job = await pool.query(
+                'SELECT job_id FROM jobs WHERE job_id = $1',
+                [Number(job_id)]
+            )
+
+            if (job.rowCount === 0) {
+                return res.status(404).json({ message: 'Job not found' })
+            }
+
+            const employee = await pool.query(
+                'SELECT employee_id FROM employees WHERE employee_id = $1',
+                [Number(employee_id)]
+            )
+
+            if (employee.rowCount === 0) {
+                return res.status(404).json({ message: 'Employee not found' })
+            }
+
+            const response = await pool.query(
+                'UPDATE jobs SET assigned_employee = $1 WHERE job_id = $2 RETURNING *',
+                [Number(employee_id), Number(job_id)]
+            )
+
+            return res.status(200).json(response.rows[0])
         } catch (error) {
             console.error(error)
             return res.status(500).json({ message: "Network or server error" })
