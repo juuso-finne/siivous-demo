@@ -38,4 +38,4 @@ docker-compose up -d
 ```
 (Make sure you have Docker installed)
 
-3. Open ([http://localhost](http://localhost) in your web browser.
+3. Open [http://localhost](http://localhost) in your web browser.
