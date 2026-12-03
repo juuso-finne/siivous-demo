@@ -57,7 +57,23 @@ function Home() {
                   Työt
                 </Typography>
                 <Typography color="text.secondary">
-                  Sijoittele työntekijät siivoustöihin.
+                  Sijoittele työntekijät yksittäisiin siivoustöihin.
+                </Typography>
+              </CardContent>
+            </CardActionArea>
+          </Card>
+
+          <Card variant="outlined">
+            <CardActionArea
+              onClick={() => navigate("/workflows")}
+              sx={{ height: "100%" }}
+            >
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="h5" component="h2" gutterBottom>
+                  Työkokonaisuudet
+                </Typography>
+                <Typography color="text.secondary">
+                  Ketjuta työt siirtymäajan mukaan ja sijoita työntekijä kokonaisuuteen.
                 </Typography>
               </CardContent>
             </CardActionArea>
