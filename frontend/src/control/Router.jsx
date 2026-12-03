@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom"
 
 import Home from "../view/pages/Home"
+import JobAssignments from "../view/pages/JobAssignments"
+import Employees from "../view/pages/Employees"
 import Login from "../view/pages/Login"
 import ProtectedRoute from "./ProtectedRoute"
 
@@ -11,6 +13,14 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />
+      },
+      {
+        path: "/jobs",
+        element: <JobAssignments />
+      },
+      {
+        path: "/employees",
+        element: <Employees />
       }
     ]
   },
