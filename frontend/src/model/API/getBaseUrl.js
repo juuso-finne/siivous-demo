@@ -1,6 +1,6 @@
 const getBaseUrl = () =>{
-    const server = window.RUNTIME_CONFIG.VITE_BACKEND_URL
-    const port = window.RUNTIME_CONFIG.VITE_BACKEND_PORT
+    const server = import.meta.env.VITE_BACKEND_URL || "https://siivous-backend.applybuild.app"
+    const port = import.meta.env.VITE_BACKEND_PORT || 5000
     const baseUrl = `${server}:${port}/api`
     return baseUrl
 }
